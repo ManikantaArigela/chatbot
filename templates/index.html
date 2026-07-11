@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/static/logo.png">
+    <title>Healthcare Chat Assistant</title>
+    <!-- Modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <img src="/static/logo.png" alt="HealthBot Logo" class="brand-logo-img">
+                    <span class="brand-text">HealthBot</span>
+                </div>
+                <button id="new-chat-btn" class="btn-new-chat">
+                    <span class="plus-icon">+</span> New Chat
+                </button>
+            </div>
+            
+            <div id="conversations-container" class="conversations-list">
+                <!-- Dynamically loaded conversations go here -->
+                <div class="sidebar-loading">Loading chats...</div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Global Error Banner -->
+            <div id="error-banner" class="error-banner hidden">
+                <span class="error-icon">⚠️</span>
+                <span id="error-text" class="error-message">An error occurred.</span>
+                <button id="close-error-btn" class="close-error-btn">&times;</button>
+            </div>
+
+            <!-- Welcome Overlay / Blank State -->
+            <div id="welcome-view" class="welcome-overlay">
+                <img src="/static/logo.png" alt="HealthBot Logo" class="welcome-logo-img">
+                <h2 class="welcome-title">Healthcare Assistant</h2>
+                <p class="welcome-subtitle">
+                    Welcome! I am your AI Healthcare Assistant. Ask me questions regarding medical symptoms, anatomy, wellness, treatments, or sickness.
+                </p>
+                <div class="disclaimer-box">
+                    <strong>Notice:</strong> This bot is for informational purposes only. Do not rely on it as a substitute for professional medical advice, diagnosis, or treatment.
+                </div>
+                <div class="rules-card">
+                    <span class="card-pin">📌</span>
+                    <p class="card-text">
+                        <strong>Healthcare Scope:</strong> I only answer questions related to healthcare. Queries on non-healthcare topics will be politely declined.
+                    </p>
+                </div>
+                <button id="start-chat-btn" class="btn-new-chat welcome-start-btn">
+                    Start a New Chat
+                </button>
+            </div>
+
+            <!-- Active Chat Interface -->
+            <div id="chat-workspace" class="chat-workspace hidden">
+                <!-- Chat Header -->
+                <header class="chat-header">
+                    <div class="chat-header-title-container">
+                        <h2 id="active-chat-title" class="chat-header-title">Chat Session</h2>
+                        <button id="edit-active-chat-btn" class="btn-header-action" title="Rename Chat">
+                            <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                        </button>
+                    </div>
+                    <button id="delete-active-chat-btn" class="btn-header-delete" title="Delete Chat">
+                        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    </button>
+                </header>
+
+                <!-- Messages Log -->
+                <div id="messages-container" class="messages-container">
+                    <!-- Message bubbles injected here -->
+                </div>
+
+                <!-- Input area -->
+                <div class="input-container">
+                    <form id="chat-form" class="chat-form">
+                        <textarea 
+                            id="chat-input" 
+                            class="chat-input" 
+                            rows="1" 
+                            placeholder="Ask a healthcare-related question..."
+                            required
+                        ></textarea>
+                        <button type="submit" id="send-btn" class="btn-send" title="Send Message">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="send-icon">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
