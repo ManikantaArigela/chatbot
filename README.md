@@ -46,18 +46,7 @@ chatbot/
 
 ---
 
-## API Routes
 
-| Method | Route | Purpose |
-|---|---|---|
-| GET | / | Load the web page |
-| GET | /api/conversations | View saved conversations |
-| POST | /api/conversations | Create a new chat |
-| GET | /api/conversations/<id> | Open one conversation |
-| DELETE | /api/conversations/<id> | Delete a conversation |
-| POST | /api/chat | Send a message and get a response |
-
----
 
 ## Setup
 
